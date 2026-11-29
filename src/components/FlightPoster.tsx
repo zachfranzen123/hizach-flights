@@ -12,6 +12,7 @@ import alaskaE175 from '../assets/aircraft/alaska-e175.png'
 // Alaska 787-9 uses the DDS-referenced transparent Dreamliner cutout.
 import alaska7879 from '../assets/aircraft/alaska-787-9.png'
 import united777200er from '../assets/aircraft/united-777-200er.png'
+import united777300er from '../assets/aircraft/united-777-300er.png'
 import united7879 from '../assets/aircraft/united-787-9.png'
 import united737Max9 from '../assets/aircraft/united-737-max-9.png'
 import airFrance777300er from '../assets/aircraft/air-france-777-300er.png'
@@ -59,7 +60,7 @@ export function FlightPoster({ flight, palette, className = '' }: FlightPosterPr
     : flight.airlineIata === 'VY'
       ? { A21N: vuelingA321neo }
       : flight.airlineIata === 'UA'
-        ? { B772: united777200er, B789: united7879, B39M: united737Max9 }
+        ? { B772: united777200er, B77W: united777300er, B789: united7879, B39M: united737Max9 }
       : flight.airlineIata === 'AF'
         ? { B77W: airFrance777300er }
       : flight.airlineIata === 'AC'

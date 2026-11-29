@@ -134,7 +134,7 @@ const PHOTO_ROTATION_MS = 6 * 60 * 60 * 1000
 const FRAME_RENDER_SIGNATURE_MS = 2 * 60 * 1000
 // Bump this whenever aircraft artwork changes so old rendered posters cannot
 // keep serving a cached "artwork pending" image for the same flight.
-const FRAME_RENDER_PREFIX = 'renders/v4/'
+const FRAME_RENDER_PREFIX = 'renders/v5/'
 
 const artworkByAirline: Record<string, ReadonlySet<string>> = {
   AC: new Set(['CRJ9', 'B77W']),
@@ -142,7 +142,7 @@ const artworkByAirline: Record<string, ReadonlySet<string>> = {
   AS: new Set(['B737', 'B738', 'B739', 'B38M', 'B39M', 'E75L', 'B789']),
   EK: new Set(['A388', 'B77W']),
   IB: new Set(['A319', 'A320', 'A321', 'A332']),
-  UA: new Set(['B772', 'B789', 'B39M']),
+  UA: new Set(['B772', 'B77W', 'B789', 'B39M']),
   VY: new Set(['A21N']),
 }
 
