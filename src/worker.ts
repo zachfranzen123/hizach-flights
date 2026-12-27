@@ -134,7 +134,7 @@ const PHOTO_ROTATION_MS = 6 * 60 * 60 * 1000
 const FRAME_RENDER_SIGNATURE_MS = 2 * 60 * 1000
 // Bump this whenever aircraft artwork changes so old rendered posters cannot
 // keep serving a cached "artwork pending" image for the same flight.
-const FRAME_RENDER_PREFIX = 'renders/v5/'
+const FRAME_RENDER_PREFIX = 'renders/v6/'
 
 const artworkByAirline: Record<string, ReadonlySet<string>> = {
   AC: new Set(['CRJ9', 'B77W']),
@@ -142,6 +142,7 @@ const artworkByAirline: Record<string, ReadonlySet<string>> = {
   AS: new Set(['B737', 'B738', 'B739', 'B38M', 'B39M', 'E75L', 'B789']),
   EK: new Set(['A388', 'B77W']),
   IB: new Set(['A319', 'A320', 'A321', 'A332']),
+  QF: new Set(['B738']),
   UA: new Set(['B772', 'B77W', 'B789', 'B39M']),
   VY: new Set(['A21N']),
 }
@@ -152,6 +153,7 @@ const airlineIcaoByIata: Record<string, string> = {
   AS: 'ASA',
   EK: 'UAE',
   IB: 'IBE',
+  QF: 'QFA',
   UA: 'UAL',
   VY: 'VLG',
 }
@@ -162,6 +164,7 @@ const airlineNameByIata: Record<string, string> = {
   AS: 'Alaska Airlines',
   EK: 'Emirates',
   IB: 'Iberia',
+  QF: 'Qantas',
   UA: 'United Airlines',
   VY: 'Vueling',
 }
@@ -549,7 +552,7 @@ export function flightIdentity(event: ParsedCalendarEvent) {
     summary.match(/\b([A-Z]{3})\b\s*[^A-Z0-9\n]{1,6}\s*\b([A-Z]{3})\b/)
   const flight =
     summary.match(/(?:^|[•·|\s])([A-Z0-9]{2})\s*[- ]?\s*(\d{1,4})\b/) ??
-    searchable.match(/\b(IB|AS|AF)\s*[- ]?\s*(\d{1,4})\b/)
+    searchable.match(/\b(IB|AS|AF|QF)\s*[- ]?\s*(\d{1,4})\b/)
   if (!route || !flight) return null
 
   const airlineIata = flight[1]
@@ -955,7 +958,7 @@ async function handleFrameImage(request: Request, env: Env): Promise<Response> {
   return new Response(image, { headers: frameImageHeaders('image/png', etag) })
 }
 
-function missingArtwork(flights: UpcomingFlight[]): UpcomingFlight[] {
+export function missingArtwork(flights: UpcomingFlight[]): UpcomingFlight[] {
   return flights.filter((flight) => {
     const aircraftCode = flight.equipment?.code
     return Boolean(aircraftCode) && !(artworkByAirline[flight.airlineIata]?.has(aircraftCode as string) ?? false)

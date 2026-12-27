@@ -7,6 +7,7 @@ import {
   flightEquipmentFromCode,
   flightIdentity,
   isFlightWindow,
+  missingArtwork,
   photoIndexForSlot,
 } from '../src/worker.ts'
 import { automaticOverlayVariant, automaticPaletteIndex, palettes } from '../src/data/posterPalettes.ts'
@@ -153,4 +154,16 @@ test('a cache write failure does not discard an assigned aircraft', async () => 
       value: originalCaches,
     })
   }
+})
+
+test('Qantas B738 uses QFA FlightAware identity and no missing artwork alert', () => {
+  const qantasEvent = { ...event, summary: 'QF 437 · SYD → MEL' }
+  const identity = flightIdentity(qantasEvent)
+  assert.equal(identity.airlineIcao, 'QFA')
+  assert.equal(identity.airlineName, 'Qantas')
+  assert.match(flightAwareCacheUrl(identity, qantasEvent), /QFA437/)
+  const flight = { ...identity, equipment: flightEquipmentFromCode('B738') }
+  assert.equal(flight.equipment.name, 'Boeing 737-800')
+  assert.deepEqual(missingArtwork([flight]), [])
+  assert.deepEqual(missingArtwork([{ ...flight, equipment: flightEquipmentFromCode('B789') }]).length, 1)
 })

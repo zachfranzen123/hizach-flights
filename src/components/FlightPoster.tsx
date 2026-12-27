@@ -20,6 +20,7 @@ import airCanadaCrj9 from '../assets/aircraft/AC-CRJ9.png'
 import airCanada777300er from '../assets/aircraft/AC-B77W.png'
 import emiratesA380 from '../assets/aircraft/EK-A388.png'
 import emirates777300er from '../assets/aircraft/EK-B77W.png'
+import qantas737800 from '../assets/aircraft/qantas-737-800.png'
 import type { Flight } from '../data/sampleFlight'
 import { DestinationOverlay } from './DestinationOverlay'
 
@@ -67,6 +68,8 @@ export function FlightPoster({ flight, palette, className = '' }: FlightPosterPr
         ? { CRJ9: airCanadaCrj9, B77W: airCanada777300er }
       : flight.airlineIata === 'EK'
         ? { A388: emiratesA380, B77W: emirates777300er }
+      : flight.airlineIata === 'QF'
+        ? { B738: qantas737800 }
       : {
         A319: iberiaA319,
         A320: iberiaA320,

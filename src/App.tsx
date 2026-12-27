@@ -5,6 +5,13 @@ import { palettes } from './data/posterPalettes'
 import { sampleFlight } from './data/sampleFlight'
 
 const previewFlights = {
+  qantas: {
+    ...sampleFlight,
+    airline: 'Qantas', airlineIata: 'QF', airlineIcao: 'QFA', flightNumber: '437',
+    origin: 'SYD', originCity: 'Sydney', destination: 'MEL', destinationCity: 'Melbourne',
+    departureDate: '10 AUG 2026', departureTime: '08:00 AEST', arrivalTime: '09:35 AEST',
+    aircraftName: 'Boeing 737-800', aircraftCode: 'B738',
+  },
   hawaii: {
     ...sampleFlight,
     airline: 'Alaska Airlines', airlineIata: 'AS', airlineIcao: 'ASA', flightNumber: '877',
